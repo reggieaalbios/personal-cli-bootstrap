@@ -23,6 +23,7 @@ foreach ($package in $manifest.packages) {
 }
 
 $scriptFiles = @(
+    (Join-Path $RepositoryRoot 'bootstrap-windows.ps1'),
     (Join-Path $RepositoryRoot 'install.ps1'),
     (Join-Path $PSScriptRoot 'doctor.ps1'),
     (Join-Path $PSScriptRoot 'inventory-current.ps1'),

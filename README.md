@@ -27,39 +27,22 @@ its package version and installation provenance cannot be verified and Windows
 Application Control currently blocks it. It should not be reproduced from an
 unknown binary.
 
-## Local installation
+## One-line Windows installation
 
-Run from Windows PowerShell 5.1 or PowerShell 7:
+Run from Windows PowerShell 5.1 or PowerShell 7. No clone is required:
 
 ```powershell
-Set-ExecutionPolicy -Scope Process Bypass -Force
-.\install.ps1
+irm https://raw.githubusercontent.com/reggieaalbios/personal-cli-bootstrap/main/bootstrap-windows.ps1 | iex
 ```
 
-The optional Equalizer APO-backed command is deployed only when requested and
-only if Equalizer APO is already installed and configured:
+This installs only missing or broken CLI packages and then remotely installs
+`personal-dotfiles`. Existing functional CLIs are left untouched.
+
+Validate the complete remote download path without installing CLI packages:
 
 ```powershell
-.\install.ps1 -IncludeAudioBoost
-```
-
-After installation, open a new terminal and run:
-
-```powershell
-.\scripts\doctor.ps1
-```
-
-## One-line distribution
-
-The release command will download a pinned tagged archive, verify its SHA-256,
-extract it to a temporary directory, and run `install.ps1`. It will be added
-after the repository is published and the first release archive hash exists.
-The bootstrap will not use an unpinned moving `main` or `dev` script.
-
-Validate the repository foundation without installing anything:
-
-```powershell
-.\scripts\test-foundation.ps1
+$remote = irm https://raw.githubusercontent.com/reggieaalbios/personal-cli-bootstrap/main/bootstrap-windows.ps1
+& ([scriptblock]::Create($remote)) -ValidateOnly
 ```
 
 ## Ownership and uninstall policy
