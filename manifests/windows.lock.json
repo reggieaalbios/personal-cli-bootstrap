@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-08-28",
+  "platform": "windows-x64",
+  "packages": [
+    { "id": "Microsoft.Coreutils", "version": "2026.6.16", "required": true },
+    { "id": "eza-community.eza", "version": "0.23.5", "required": true, "probe": "eza" },
+    { "id": "Fastfetch-cli.Fastfetch", "version": "2.67.1", "required": true, "probe": "fastfetch" },
+    { "id": "junegunn.fzf", "version": "0.74.2", "required": true, "probe": "fzf" },
+    { "id": "Git.Git", "version": "2.55.0.3", "required": true, "probe": "git" },
+    { "id": "GitHub.cli", "version": "2.98.0", "required": true, "probe": "gh" },
+    { "id": "LLVM.LLVM", "version": "22.1.8", "required": true, "probe": "clang" },
+    { "id": "zyedidia.micro", "version": "2.0.15", "required": true, "probe": "micro" },
+    { "id": "OpenJS.NodeJS.LTS", "version": "24.19.0", "required": true, "probe": "node" },
+    { "id": "Python.Python.3.14", "version": "3.14.7", "required": true, "probe": "python" },
+    { "id": "BurntSushi.ripgrep.MSVC", "version": "15.2.0", "required": true, "probe": "rg" },
+    { "id": "Rustlang.Rustup", "version": "1.29.0", "required": true, "probe": "rustup" },
+    { "id": "dbrgn.tealdeer", "version": "1.8.1", "required": true, "probe": "tldr" }
+  ],
+  "postInstall": {
+    "pnpm": "11.22.0",
+    "rustToolchain": "nightly-2026-08-14",
+    "rustProfile": "minimal"
+  },
+  "optional": [
+    {
+      "id": "audio-boost",
+      "externalPrerequisite": "%ProgramFiles%\\EqualizerAPO\\Configurator.exe",
+      "reason": "The owned command can be deployed only when Equalizer APO is already installed and configured."
+    }
+  ],
+  "detectedButExternallyOwned": [
+    "ajeetdsouza.zoxide",
+    "JanDeDobbeleer.OhMyPosh",
+    "wez.wezterm",
+    "LGUG2Z.komorebi",
+    "AmN.yasb",
+    "AutoHotkey.AutoHotkey"
+  ],
+  "detectedUnmanaged": [
+    {
+      "command": "cargo-xwin",
+      "path": "%USERPROFILE%\\.cargo\\bin\\cargo-xwin.exe",
+      "sha256": "D0DF17B1A0B983D73B7B27863015A832C819BB06F8081AAEFDFFAB7E7DCEF514",
+      "status": "excluded-until-version-and-provenance-are-known"
+    }
+  ]
+}

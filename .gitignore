@@ -1,0 +1,5 @@
+.staging/
+logs/
+state/
+*.log
+
